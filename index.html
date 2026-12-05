@@ -12,7 +12,7 @@ header p{margin:4px 0 0;font-size:12px;color:#bcd}
 main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
 input[type=text]{width:100%;box-sizing:border-box;padding:13px;font-size:16px;border-radius:10px;border:1px solid #445}
 .emg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.emg button{padding:18px 8px;font-size:17px;border-radius:12px;border:0;background:#c0392b;color:#fff;font-weight:bold}
+.emg button{padding:18px 8px;font-size:17px;border-radius:12px;border:0;background:#c0392b;color:#fff;font-weight:bold}.emg button img{height:30px;vertical-align:-9px;margin-right:6px}.name img{height:40px;vertical-align:-11px;margin-right:8px}
 .emg button.b2{background:#8e44ad}.emg button.b3{background:#e67e22}.emg button.b4{background:#2471a3}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips button{padding:8px 12px;border-radius:20px;border:1px solid #567;background:#1c2530;color:#dfe9f0}
@@ -84,19 +84,19 @@ footer{font-size:12px;color:#9fb3c0;line-height:1.6}
 <p class="sub">Rule of 3s ― 生き残るための優先順位</p>
 <div class="rule r1">
 <div class="rank">1位（最優先）</div>
-<div class="name">🌡 体温維持</div>
+<div class="name"><img data-icon="temp" alt="">体温維持</div>
 <div class="time">約3時間（過酷な環境下）</div>
 <p>極寒や暴風雨、水濡れなどで体温が奪われると「低体温症」になり、数時間で判断力が失われ命を落とします。逆に猛暑下での熱中症も同様に数時間で危険な状態になります。</p>
 </div>
 <div class="rule r2">
 <div class="rank">2位</div>
-<div class="name">💧 水分</div>
+<div class="name"><img data-icon="water" alt="">水分</div>
 <div class="time">約3日（72時間）</div>
 <p>体温が保たれていても、水がなければ約3〜5日で脱水症状による臓器不全に陥ります。夏場や発汗・出血がある場合はさらに短くなります。</p>
 </div>
 <div class="rule r3">
 <div class="rank">3位</div>
-<div class="name">🍙 食糧</div>
+<div class="name"><img data-icon="food" alt="">食糧</div>
 <div class="time">約3週間（※水がある場合）</div>
 <p>体温維持と水分確保ができていれば、体内の脂肪や筋肉を分解することで2〜3週間は生命を維持できます。</p>
 </div>
@@ -109,10 +109,10 @@ footer{font-size:12px;color:#9fb3c0;line-height:1.6}
 <input id="q" type="text" placeholder="どうしましたか？ 例：血が止まらない／フラフラする" oninput="search()">
 <div id="hits"></div>
 <div class="emg">
-<button onclick="openCard('FA-01')">🩸 出血</button>
-<button class="b2" onclick="triageStart()">🫁 意識・呼吸</button>
-<button class="b3" onclick="openCard('BT-01')">🌡 体温</button>
-<button class="b4" onclick="openCard('WA-01')">💧 水</button>
+<button onclick="openCard('FA-01')"><img data-icon="aid" alt="">出血</button>
+<button class="b2" onclick="triageStart()"><img data-icon="aid" alt="">意識・呼吸</button>
+<button class="b3" onclick="openCard('BT-01')"><img data-icon="temp" alt="">体温</button>
+<button class="b4" onclick="openCard('WA-01')"><img data-icon="water" alt="">水</button>
 </div>
 <div class="triage" id="triage" style="display:none"></div>
 <button class="catpicker" id="catpicker" onclick="openCatModal()">ジャンル：すべて<span>選ぶ ▽</span></button><div id="catmodal" onclick="if(event.target===this)closeCatModal()"><div class="sheet"><h3>ジャンルを選んでください</h3><div id="genrelist"></div><button class="close" onclick="closeCatModal()">閉じる</button></div></div>
@@ -364,6 +364,7 @@ if(AID_CARDS.indexOf(c.id)>=0)return '<img src="'+AID_ICON+'" alt="応急処置"
 if(FOOD_CARDS.indexOf(c.id)>=0)return '<img src="'+FOOD_ICON+'" alt="食料" style="height:'+h+'px;vertical-align:-6px;margin-right:6px">';
 if(TEMP_CARDS.indexOf(c.id)>=0)return '<img src="'+TEMP_ICON+'" alt="体温" style="height:'+h+'px;vertical-align:-6px;margin-right:6px">';
 if(WATER_CARDS.indexOf(c.id)>=0)return '<img src="'+WATER_ICON+'" alt="水分" style="height:'+h+'px;vertical-align:-6px;margin-right:6px">';return '';}
+(function(){var M={aid:AID_ICON,temp:TEMP_ICON,water:WATER_ICON,food:FOOD_ICON};document.querySelectorAll('img[data-icon]').forEach(function(el){el.src=M[el.getAttribute('data-icon')];});})();
 function cardHTML(c){
  return '<div class="card tap" id="card-'+c.id+'" onclick="openDetail(\''+c.id+'\')"><h3>'+fireIcon(c,26)+'<span>'+c.id+' '+c.title+'</span></h3>'
  +urgLabel(c.urg)+' <span class="badge unv">'+statusLabel(c)+'</span> <span class="badge unv">'+c.cat+'</span>'
