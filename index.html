@@ -18,7 +18,7 @@ input[type=text]{width:100%;box-sizing:border-box;padding:13px;font-size:16px;bo
 .chips button{padding:8px 12px;border-radius:20px;border:1px solid #567;background:#1c2530;color:#dfe9f0}
 .chips button.on{background:#2471a3;border-color:#2471a3;color:#fff}
 .card{background:#1c2530;border-radius:12px;padding:14px;margin:12px 0}
-.card h3{margin:0 0 6px;font-size:16px}
+.card h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:6px}.card h3 img{flex-shrink:0}
 .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:bold;margin-right:6px}
 .red{background:#c0392b}.yel{background:#b7950b;color:#111}.grn{background:#1e8449}
 .unv{background:#555;font-weight:normal}
@@ -365,8 +365,8 @@ if(FOOD_CARDS.indexOf(c.id)>=0)return '<img src="'+FOOD_ICON+'" alt="食料" sty
 if(TEMP_CARDS.indexOf(c.id)>=0)return '<img src="'+TEMP_ICON+'" alt="体温" style="height:'+h+'px;vertical-align:-6px;margin-right:6px">';
 if(WATER_CARDS.indexOf(c.id)>=0)return '<img src="'+WATER_ICON+'" alt="水分" style="height:'+h+'px;vertical-align:-6px;margin-right:6px">';return '';}
 function cardHTML(c){
- return '<div class="card tap" id="card-'+c.id+'" onclick="openDetail(\''+c.id+'\')"><h3>'+fireIcon(c,30)+urgLabel(c.urg)+c.id+' '+c.title+'</h3>'
- +'<span class="badge unv">'+statusLabel(c)+'</span> <span class="badge unv">'+c.cat+'</span>'
+ return '<div class="card tap" id="card-'+c.id+'" onclick="openDetail(\''+c.id+'\')"><h3>'+fireIcon(c,26)+'<span>'+c.id+' '+c.title+'</span></h3>'
+ +urgLabel(c.urg)+' <span class="badge unv">'+statusLabel(c)+'</span> <span class="badge unv">'+c.cat+'</span>'
  +guideLine(c)
  +(c.warn?'<div class="warn">⚠ '+c.warn+'</div>':'')
  +'<p style="margin:8px 0 0;font-size:14px;color:#cfe0ea">'+(c.first[0]||'')+'</p>'
@@ -374,8 +374,8 @@ function cardHTML(c){
 }
 function detailHTML(c){
  return '<button class="closebtn" onclick="closeDetail()">✕ 閉じる</button>'
- +'<h3>'+fireIcon(c,36)+urgLabel(c.urg)+c.id+' '+c.title+'</h3>'
- +'<span class="badge unv">'+statusLabel(c)+'</span> <span class="badge unv">'+c.cat+'</span>'
+ +'<h3 style="display:flex;align-items:center;gap:8px">'+fireIcon(c,34)+'<span>'+c.id+' '+c.title+'</span></h3>'
+ +urgLabel(c.urg)+' <span class="badge unv">'+statusLabel(c)+'</span> <span class="badge unv">'+c.cat+'</span>'
  +(c.warn?'<div class="warn">⚠ '+c.warn+'</div>':'')
  +imgHTML(c)
  +'<b>最初にやること</b><ul>'+c.first.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
