@@ -599,7 +599,7 @@ function detailHTML(c){
  +'<b>最初にやること</b><ul>'+c.first.map(function(x){return '<li>'+linkify(x)+'</li>'}).join('')+'</ul>'
  +'<b>手順</b><ul>'+c.steps.map(function(x){return '<li>'+linkify(x)+'</li>'}).join('')+'</ul>'
  +'<p><b>やってはいけない：</b>'+linkify(c.dont)+'</p><p><b>119番・受診の目安：</b>'+linkify(c.call)+'</p>'
- +'<div class="src">出典（予定）：'+c.src+'</div>'
+ +'<div class="src">出典：'+c.src+'</div>'
  +'<button class="closebottom" onclick="closeDetail()">閉じる</button>';
 }
 function openDetail(id){
