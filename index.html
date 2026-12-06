@@ -76,6 +76,13 @@ footer{font-size:12px;color:#9fb3c0;line-height:1.6}
 .card.tap{cursor:pointer}
 .card.tap:active{transform:scale(.99)}
 .card .more{color:#7fb3d5;font-size:13px;margin-top:8px;font-weight:bold}
+.xref{color:#7cc4ff;text-decoration:underline;cursor:pointer;font-weight:bold}
+#refmodal{position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center}
+#refmodal.open{display:flex}
+#refmodal .sheet{background:#1a232e;width:100%;max-width:720px;max-height:84vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px 18px 34px;box-sizing:border-box;border-top:3px solid #2471a3}
+#refmodal h3{margin:0 40px 8px 0;font-size:20px;line-height:1.4}
+#refmodal .closebtn{position:sticky;top:0;float:right;background:#e74c3c;color:#fff;border:none;border-radius:999px;padding:9px 15px;font-size:14px;font-weight:bold;cursor:pointer;z-index:2}
+#refmodal .closebottom{width:100%;padding:14px;border-radius:999px;border:1px solid #567;background:transparent;color:#dfe9f0;font-size:15px;cursor:pointer;margin-top:16px}
 #detailmodal{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
 #detailmodal.open{display:flex}
 #detailmodal .sheet{background:#141b22;width:100%;max-width:760px;max-height:88vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px 18px 34px;box-sizing:border-box}
@@ -127,7 +134,7 @@ footer{font-size:12px;color:#9fb3c0;line-height:1.6}
 <p>検索の仕組み（方式A）：質問に答えを作るのではなく、収録した文献カードの中から関連する候補を複数出します。該当がなければ「収録文献にありません」と表示します。出典は各カードに記載（予定含む）。</p>
 <p>免責：この試作は医療・診断の代替ではありません。症状の判断に迷う場合は119番・医療機関に相談してください。</p>
 </footer>
-</main><div id="detailmodal" onclick="if(event.target===this)closeDetail()"><div class="sheet" id="detailsheet"></div></div>
+</main><div id="detailmodal" onclick="if(event.target===this)closeDetail()"><div class="sheet" id="detailsheet"></div></div><div id="refmodal" onclick="if(event.target===this)closeRef()"><div class="sheet" id="refsheet"></div></div>
 <script>
 const CARDS=[
 {id:'FA-01',cat:'応急処置',title:'大量出血の圧迫止血',urg:'red',kw:'血 出血 止血 切り傷 けが 怪我',
@@ -209,11 +216,11 @@ dont:'化学物質・農薬・重金属は煮沸では除けない（むしろ�
 call:'下痢・嘔吐が続く、水分が取れない場合は受診',
 src:'厚生労働省の災害時衛生資料、米軍サバイバルマニュアルの水の章'},
 {id:'WA-02',cat:'水',title:'布・砂・炭の簡易濾過の作り方',urg:'yel',kw:'濾過 ろ過 浄水 ペットボトル 砂 炭',
-first:['ペットボトル等の底を切り、飲み口を下にして吊るす','飲み口に近い側から 布→砂（細）→炭→砂（粗）→小石 の順に詰める','上からゆっくり水を注ぐ'],
+first:['ペットボトル等の底を切り、飲み口を下にして吊るす','飲み口に近い側から 小石→炭（細かく砕く）→砂利→砂 の順に詰め、一番上に布を敷く（岡山県の防災資料等の標準構成）','上からゆっくり水を注ぐ'],
 steps:['これは「濁りを取る前処理」。ウイルスは濾過を素通りし、化学物質の除去も保証されない。これだけで飲めるようにはならず、必ず煮沸（WA-01）とセット','濁りが取れたら煮沸する'],
 dont:'濾過しただけで「きれいになった」と飲む／備長炭以外の正体不明の炭（練炭・着火剤入りの炭は絶対に使わない）',
 call:'濾過しても濁りや臭いが強い水は使わない',
-src:'米軍サバイバルマニュアル、自治体の防災公開資料'},
+src:'岡山県備前県民局「災害時に役立つ食の備え」（岡山県栄養士会監修）、ふくしまの防災HIH「浄水場の仕組みとペットボトルろ過」、米軍サバイバルマニュアル'},
 {id:'FO-01',cat:'食べ物',title:'食中毒を防ぐ加熱と保存の基準',urg:'yel',kw:'食中毒 加熱 保存 衛生 手洗い 下痢 嘔吐',
 first:['手を洗う（水がなければアルコール消毒。灰での擦り洗いは石鹸も消毒もない場合の最終手段（PR-05と共通））','生ものと加熱済みを分ける','中心まで加熱'],
 steps:['肉は中心部を75℃で1分以上、二枚貝などノロウイルスの恐れがある食品は中心85〜90℃で90秒以上が加熱の目安。色の変化は安全の指標にならない（色が変わっても中心温度が足りないことがある）','作った物は涼しい場所でも長時間置かず、その日のうちに食べ切る','怪しい臭い・味の物は「もったいない」で食べない'],
@@ -577,15 +584,18 @@ function cardHTML(c){
  +'<p style="margin:8px 0 0;font-size:14px;color:#cfe0ea">'+(c.first[0]||'')+'</p>'
  +'<div class="more">タップで詳細を見る（画像'+(c.imgplan||1)+'枚予定）›</div></div>';
 }
+function linkify(s){return String(s).replace(/(FA|JL|BT|WA|FO|PR|DR|EV|LF|MN|TL|KM)-\d{2}/g,function(m){var t=null;for(var i=0;i<CARDS.length;i++){if(CARDS[i].id===m){t=CARDS[i];break;}}return t?'<a class="xref" onclick="openRef(\''+m+'\')">'+m+'</a>':m;});}
+function openRef(id){var t=null;for(var i=0;i<CARDS.length;i++){if(CARDS[i].id===id){t=CARDS[i];break;}}if(!t)return;document.getElementById('refsheet').innerHTML=detailHTML(t).replace(/closeDetail\(\)/g,'closeRef()');document.getElementById('refsheet').scrollTop=0;document.getElementById('refmodal').classList.add('open');}
+function closeRef(){document.getElementById('refmodal').classList.remove('open');}
 function detailHTML(c){
  return '<button class="closebtn" onclick="closeDetail()">✕ 閉じる</button>'
  +'<h3 style="display:flex;align-items:center;gap:8px">'+fireIcon(c,34)+'<span>'+c.id+' '+c.title+'</span></h3>'
  +urgLabel(c.urg)+' <span class="badge unv">'+statusLabel(c)+'</span> <span class="badge unv">'+c.cat+'</span>'
- +(c.warn?'<div class="warn">⚠ '+c.warn+'</div>':'')
+ +(c.warn?'<div class="warn">⚠ '+linkify(c.warn)+'</div>':'')
  +imgHTML(c)
- +'<b>最初にやること</b><ul>'+c.first.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
- +'<b>手順</b><ul>'+c.steps.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
- +'<p><b>やってはいけない：</b>'+c.dont+'</p><p><b>119番・受診の目安：</b>'+c.call+'</p>'
+ +'<b>最初にやること</b><ul>'+c.first.map(function(x){return '<li>'+linkify(x)+'</li>'}).join('')+'</ul>'
+ +'<b>手順</b><ul>'+c.steps.map(function(x){return '<li>'+linkify(x)+'</li>'}).join('')+'</ul>'
+ +'<p><b>やってはいけない：</b>'+linkify(c.dont)+'</p><p><b>119番・受診の目安：</b>'+linkify(c.call)+'</p>'
  +'<div class="src">出典（予定）：'+c.src+'</div>'
  +'<button class="closebottom" onclick="closeDetail()">閉じる</button>';
 }
