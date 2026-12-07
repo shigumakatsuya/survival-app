@@ -593,7 +593,7 @@ function cardHTML(c){
  +'<p style="margin:8px 0 0;font-size:14px;color:#cfe0ea">'+(c.first[0]||'')+'</p>'
  +'<div class="more">タップで詳細を見る（画像'+(c.imgplan||1)+'枚予定）›</div></div>';
 }
-function linkify(s){return String(s).replace(/(FA|JL|BT|WA|FO|PR|DR|EV|LF|MN|TL|KM)-\d{2}/g,function(m){var t=null;for(var i=0;i<CARDS.length;i++){if(CARDS[i].id===m){t=CARDS[i];break;}}return t?'<a class="xref" onclick="openRef(\''+m+'\')">'+m+'</a>':m;});}
+function linkify(s){return String(s).replace(/(FA|JL|BT|WA|FO|PR|DR|EV|LF|MN|TL|KM|SV|WF|MD|EN|LV)[-－]([0-9０-９]{1,2})/g,function(m,p,n){var id=p+'-'+('0'+n.replace(/[０-９]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-65248);})).slice(-2);var t=null;for(var i=0;i<CARDS.length;i++){if(CARDS[i].id===id){t=CARDS[i];break;}}return t?'<a class="xref" onclick="openRef(\''+id+'\')">'+id+'</a>':m;});}
 function openRef(id){var t=null;for(var i=0;i<CARDS.length;i++){if(CARDS[i].id===id){t=CARDS[i];break;}}if(!t)return;document.getElementById('refsheet').innerHTML=detailHTML(t).replace(/closeDetail\(\)/g,'closeRef()');document.getElementById('refsheet').scrollTop=0;document.getElementById('refmodal').classList.add('open');}
 function closeRef(){document.getElementById('refmodal').classList.remove('open');}
 function detailHTML(c){
