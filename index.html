@@ -40,17 +40,17 @@ footer{font-size:12px;color:#9fb3c0;line-height:1.6}
 #bootsplash{position:fixed;inset:0;z-index:1000;background:#052051;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease;cursor:pointer}
 #bootsplash.hide{opacity:0;pointer-events:none}
 #bootsplash img{width:100%;height:100%;object-fit:cover}
-#splash{position:fixed;inset:0;z-index:999;background:linear-gradient(180deg,#1a0505 0%,#101418 70%);color:#eef2f5;overflow-y:auto;padding:26px 20px 40px;box-sizing:border-box;cursor:pointer;transition:opacity .45s ease}
+#splash{position:fixed;inset:0;z-index:999;background:linear-gradient(180deg,#1a0505 0%,#101418 70%);color:#eef2f5;overflow:hidden;padding:14px 16px;box-sizing:border-box;cursor:pointer;transition:opacity .45s ease;display:flex;flex-direction:column;height:100dvh}
 #splash.hide{opacity:0;pointer-events:none}
-#splash h1{font-size:34px;margin:6px 0 2px;text-align:center;letter-spacing:.05em}
-#splash .sub{text-align:center;color:#f0c040;font-size:15px;margin:0 0 20px;font-weight:bold}
-#splash .rule{background:rgba(255,255,255,.06);border-left:6px solid #888;border-radius:12px;padding:14px 16px;margin:0 auto 14px;max-width:680px}
+#splash h1{font-size:27px;margin:2px 0 0;text-align:center;letter-spacing:.05em}
+#splash .sub{text-align:center;color:#f0c040;font-size:13px;margin:2px 0 12px;font-weight:bold}
+#splash .rule{background:rgba(255,255,255,.06);border-left:6px solid #888;border-radius:12px;padding:10px 14px;margin:0 auto 10px;max-width:680px;width:100%;box-sizing:border-box;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 #splash .rule.r1{border-color:#e74c3c}#splash .rule.r2{border-color:#2980d9}#splash .rule.r3{border-color:#27ae60}
 #splash .rank{font-size:13px;color:#f0c040;font-weight:bold}
-#splash .name{font-size:24px;font-weight:bold;margin:2px 0}
-#splash .time{font-size:20px;font-weight:bold;color:#fff}
-#splash .rule p{font-size:14px;line-height:1.7;margin:8px 0 0;color:#dfe6ea}
-#splash .tap{text-align:center;margin:26px auto 0;max-width:680px;background:#e74c3c;color:#fff;font-weight:bold;font-size:17px;padding:15px;border-radius:999px;animation:pulse 1.6s infinite}
+#splash .name{font-size:21px;font-weight:bold;margin:1px 0}
+#splash .time{font-size:17px;font-weight:bold;color:#fff}
+#splash .rule p{font-size:13px;line-height:1.55;margin:5px 0 0;color:#dfe6ea}
+#splash .tap{text-align:center;margin:2px auto 0;max-width:680px;width:100%;box-sizing:border-box;background:#e74c3c;color:#fff;font-weight:bold;font-size:16px;padding:13px;border-radius:999px;animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
 
 .catpicker{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #567;background:#1c2530;color:#eef2f5;font-size:16px;font-weight:bold;text-align:left;cursor:pointer;margin:10px 0}
@@ -114,19 +114,19 @@ body.hc button.genre{background:#000;border:2px solid #fff;color:#fff}
 <div class="rank">1位（最優先）</div>
 <div class="name"><img data-icon="temp" alt="">体温維持</div>
 <div class="time">約3時間（過酷な環境下）</div>
-<p>極寒や暴風雨、水濡れなどで体温が奪われると「低体温症」になり、数時間で判断力が失われ命を落とします。逆に猛暑下での熱中症も同様に数時間で危険な状態になります。</p>
+<p>濡れ・寒さ・暑さで数時間で命に関わる。まず体温を守る。</p>
 </div>
 <div class="rule r2">
 <div class="rank">2位</div>
 <div class="name"><img data-icon="water" alt="">水分</div>
 <div class="time">約3日（72時間）</div>
-<p>体温が保たれていても、水がなければ約3〜5日で脱水症状による臓器不全に陥ります。夏場や発汗・出血がある場合はさらに短くなります。</p>
+<p>水なしでは3〜5日で臓器不全。次に水を確保する。</p>
 </div>
 <div class="rule r3">
 <div class="rank">3位</div>
 <div class="name"><img data-icon="food" alt="">食糧</div>
 <div class="time">約3週間（※水がある場合）</div>
-<p>体温維持と水分確保ができていれば、体内の脂肪や筋肉を分解することで2〜3週間は生命を維持できます。</p>
+<p>体温と水があれば2〜3週間もつ。食料は最後でいい。</p>
 </div>
 <div class="tap">画面をタップしてアプリを開く</div>
 </div>
